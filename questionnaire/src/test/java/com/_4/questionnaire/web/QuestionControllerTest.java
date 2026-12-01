@@ -13,12 +13,10 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import com._4.questionnaire.domain.AnswerRepository;
 import com._4.questionnaire.domain.Inquiry;
 import com._4.questionnaire.domain.InquiryRepository;
 import com._4.questionnaire.domain.Question;
-import com._4.questionnaire.domain.QuestionRepository;
-import com._4.questionnaire.domain.UserRepository;
+
 
 class QuestionControllerTest {
 
@@ -33,10 +31,7 @@ class QuestionControllerTest {
         InquiryRepository inquiryRepository = mock(InquiryRepository.class);
         when(inquiryRepository.findById(1)).thenReturn(Optional.of(inquiry));
         QuestionController controller = new QuestionController(
-                mock(AnswerRepository.class),
-                inquiryRepository,
-                mock(QuestionRepository.class),
-                mock(UserRepository.class));
+inquiryRepository);
 
         controller.save(1, "Updated title",
                 new String[] {"Updated first", " Unchanged second ", "New third"},
@@ -62,11 +57,7 @@ class QuestionControllerTest {
 
         InquiryRepository inquiryRepository = mock(InquiryRepository.class);
         when(inquiryRepository.findById(1)).thenReturn(Optional.of(inquiry));
-        QuestionController controller = new QuestionController(
-                mock(AnswerRepository.class),
-                inquiryRepository,
-                mock(QuestionRepository.class),
-                mock(UserRepository.class));
+        QuestionController controller = new QuestionController(inquiryRepository);
 
         controller.save(1, "Title",
                 new String[] {"Keep this"}, new String[] {"TEXT"}, new String[] {""});
@@ -87,11 +78,7 @@ class QuestionControllerTest {
 
         InquiryRepository inquiryRepository = mock(InquiryRepository.class);
         when(inquiryRepository.findById(1)).thenReturn(Optional.of(inquiry));
-        QuestionController controller = new QuestionController(
-                mock(AnswerRepository.class),
-                inquiryRepository,
-                mock(QuestionRepository.class),
-                mock(UserRepository.class));
+        QuestionController controller = new QuestionController(inquiryRepository);
 
         controller.save(1, "Title",
                 new String[] {"Was it good?", "", "Pick one"},
@@ -109,11 +96,7 @@ class QuestionControllerTest {
     @Test
     void addCreatesMixedQuestions() {
         InquiryRepository inquiryRepository = mock(InquiryRepository.class);
-        QuestionController controller = new QuestionController(
-                mock(AnswerRepository.class),
-                inquiryRepository,
-                mock(QuestionRepository.class),
-                mock(UserRepository.class));
+        QuestionController controller = new QuestionController(inquiryRepository);
 
         controller.add("Title",
                 new String[] {"Open", "Choice"},

@@ -27,6 +27,12 @@ public class User {
     @Column(name="passwordhash")
     private String _hashPassword;
 
+    // Default constructor required by JPA
+    public User(){
+
+    }
+
+    // Constructor for initializing entity fields
     public User(String role, int id, String username, String hashPassword) {
         _role = role;
         _id = id;
@@ -34,9 +40,8 @@ public class User {
         _hashPassword = hashPassword;
     }
 
-    public User(){
 
-    }
+    // Getters and setters
 
     public void setRole(String role) {
         _role = role;

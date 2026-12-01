@@ -45,6 +45,12 @@ public class Question {
     @JsonIgnore
     private Inquiry _inquiry;
 
+    // Default constructor required by JPA
+    public Question(){
+
+    }
+
+    // Getters and setters
 
     public int getId() {
         return _id;
@@ -68,7 +74,8 @@ public class Question {
         this._inquiry = _inquiry;
     }
 
-    // Vanhat kysymykset (type = null tai esim. "Text") tulkitaan avoimiksi
+    
+    // Old questions (type = null or for example. "Text") are interpreted as open
     public String getType() {
         return TYPE_RADIO.equalsIgnoreCase(_type) ? TYPE_RADIO : TYPE_TEXT;
     }
@@ -83,7 +90,7 @@ public class Question {
         this._options = options;
     }
 
-    // Thymeleafin textareaa varten: yksi vaihtoehto per rivi
+    // For the Thymeleaf text area: one option per line
     @JsonIgnore
     public String getOptionsText() {
         return String.join("\n", _options);

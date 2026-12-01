@@ -21,13 +21,17 @@ public class Session {
     @Column(name="completedAt")
     private LocalDateTime _completedAt;
 
+    // Default constructor required by JPA
     public Session() {
     }
 
+    // Constructor for initializing entity fields
     public Session(LocalDateTime startedAt) {
         _startedAt = startedAt;
     }
 
+    // Getters and setters
+    
     public int getId() {
         return _id;
     }

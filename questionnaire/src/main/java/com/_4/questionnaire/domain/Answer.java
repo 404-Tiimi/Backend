@@ -26,16 +26,21 @@ public class Answer {
     @Column(name="answer")
     private String  _answer;
 
-    public Answer(int id, Question question, Session session, String answer) {
-        _id = id;
+    // Default constructor required by JPA
+    public Answer(){
+
+    }
+
+    // Constructor for initializing entity fields
+    public Answer(Question question, Session session, String answer) {
         _question = question;
         _session = session;
         _answer = answer;
     }
 
-    public Answer(){
+   
 
-    }
+    // Getters and setters
 
     public void setId(int id) {
         _id = id;

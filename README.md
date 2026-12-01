@@ -37,8 +37,18 @@ The backend is built with java 25 and spring boot, using:
 *Needs to be written*
 
 # REST API
-*list of available endpoints*
-*Needs to be written*
+| HTTP Method | Endpoint           | Description                                                   |
+| ----------- | ------------------ | ------------------------------------------------------------- |
+| GET         | /rest/inquiries    | Retrieves all inquiries from the database.                    |
+| GET         | /rest/inquiry/{id} | Retrieves a specific inquiry by its ID.                       |
+| GET         | /rest/answers      | Retrieves all stored answers.                                 |
+| POST        | /rest/sessions     | Creates a new response session and records its starting time. |
+| POST        | /rest/answers      | Saves multiple answers associated with an existing session.   |
+
+Before submitting answers, a response session must be created. The returned session ID is then included in the answer submission alongside the question IDs and their corresponding answers.
+
+The API returns HTTP status 404 Not Found when submitting answers with a nonexistent session or question ID.
+
 
 # Contribution
 ???

@@ -39,12 +39,17 @@ public class Inquiry {
 
     // referencing variable name in Questions.java, not the db column name
     @OneToMany(mappedBy = "_inquiry", cascade = CascadeType.ALL, orphanRemoval = true)
-   // @JsonIgnoreProperties("inquiry")
+   
     List<Question> _questions = new ArrayList<>();
 
-    public Inquiry(int id,String title, String description ,User author,
+    // Default constructor required by JPA
+    public Inquiry(){
+
+    }
+
+    // Constructor for initializing entity fields
+    public Inquiry(String title, String description ,User author,
         LocalDate createDate, LocalDate deadlineDate, List<Question> questions) {
-        _id = id;
         _title = title;
         _description = description;
         _author = author;
@@ -53,9 +58,9 @@ public class Inquiry {
         _questions = questions;
     }
 
-    public Inquiry(){
 
-    }
+
+    // Getterit ja Setterit
 
     public void setId(int id) {
         _id = id;
@@ -81,15 +86,7 @@ public class Inquiry {
         _questions = questions;
     }
 
-    public void addQuestion(Question question) {
-        _questions.add(question);
-        question.setInquiry(this);
-    }
-
-    public void removeQuestion(Question question) {
-        _questions.remove(question);
-        question.setInquiry(null);
-    }
+    
 
     public int getId() {
         return _id;
@@ -114,6 +111,20 @@ public class Inquiry {
 
     public List<Question> getQuestions() {
         return _questions;
+    }
+
+    // Helper methods
+
+    // Adds question to list
+    public void addQuestion(Question question) {
+        _questions.add(question);
+        question.setInquiry(this);
+    }
+
+    // Removes question from list
+    public void removeQuestion(Question question) {
+        _questions.remove(question);
+        question.setInquiry(null);
     }
     
 }

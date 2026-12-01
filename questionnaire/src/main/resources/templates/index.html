@@ -34,8 +34,9 @@
                     <tr th:each="inquiry : ${inquiries}">
                         <td th:text="${inquiry.id}"></td>
                         <td class="fw-semibold" th:text="${inquiry.title}"></td>
-                        <td th:text="${inquiry.createDate}"></td>
-                        <td th:text="${inquiry.deadlineDate}"></td>
+                        <!--Tyylitellään päivämäärät muodosta yyyy.MM.dd muotoon dd.MM.yyy-->
+                        <td th:text="${#temporals.format(inquiry.createDate, 'dd.MM.yyyy')}"></td>
+                        <td th:text="${#temporals.format(inquiry.deadlineDate, 'dd.MM.yyyy')} ?: '-'"></td>
                         <td class="text-end">
                             <a th:href="@{/view/{id}(id= ${inquiry.id})}"
                             class="btn btn-sm btn-outline-primary"><button>View</button></a>

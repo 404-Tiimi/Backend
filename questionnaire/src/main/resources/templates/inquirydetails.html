@@ -14,11 +14,11 @@
     <div class="card shadow-sm mb-4">
         <div class="card-body">
     <p>Description:</p>
-    <p th:text="${inquiry.description}"></p>
+    <p th:text="${inquiry.description} ?: '-'"></p>
 
     <p>Author:</p>
-    <p>Create date: <span th:text="${inquiry.createDate}"></span></p>
-    <p>Deadline date: <span th:text="${inquiry.deadlineDate}"></span></p>
+    <p>Create date: <span th:text="${#temporals.format(inquiry.createDate, 'dd.MM.yyyy')}"></span></p>
+    <p>Deadline date: <span th:text="${#temporals.format(inquiry.deadlineDate, 'dd.MM.yyyy')} ?: '-'"></span></p>
     </div>
     </div>
 
@@ -37,8 +37,9 @@
         </div>
     </form>
 
+    <a th:href="@{/}" class="btn btn-outline-secondary">Cancel</a>
     <a th:href="@{/edit/{id}(id=${inquiry.id})}">
-        <button type="button">Edit questionnaire</button>
+        <button type="button" class="btn btn-outline-primary">Edit questionnaire</button>
     </a>
 
     </div>

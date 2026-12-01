@@ -23,6 +23,39 @@
                 </div>
             </div>
 
+            <!--Luodaan descriptionille oma boksi mihin voi kirjoittaa oman selityksen 
+                kyseiselle kyselylle-->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <label for="description" class="form-label">Description:</label>
+                    <textarea id="description" name="description" class="form-control" rows="3"
+                    placeholder="Write your description" 
+                    th:text="${inquiry != null} ? ${inquiry.description} : '-'"></textarea>
+                </div>
+            </div>
+
+            <!--Luodaan createdate ja deadlinedatelle omat lisäykset, niin että käyttäjä
+            saa valittua päivämäärän avautuvasta kalenterista-->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6 mb-3 mb-sm-0">
+                            <label for="createDate" class="form-label">Created:</label>
+                            <input id="createDate" name="createDate" type="date"
+                                    class="form-control" 
+                                    th:value="${inquiry != null} ? ${inquiry.createDate}
+                                            : ${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="deadlineDate" class="form-label">Deadline:</label>
+                            <input id="deadlineDate" name="deadlineDate" type="date" class="form-control"
+                            th:value="${inquiry != null} ? ${inquiry.deadlineDate} : '-'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="card shadow-sm mb-4">
                 <div class="card-header bg-dark text-white">
                     <h3 class="mb-0">Questions</h3>
@@ -36,8 +69,8 @@
                                        th:value="${question.quest}" placeholder="Write a question"
                                        pattern=".*\S.*" required>
                                 <select name="types" class="form-select mt-2" onchange="toggleOptions(this)">
-                                    <option value="TEXT" th:selected="${question.type == 'TEXT'}">Avoin kysymys</option>
-                                    <option value="RADIO" th:selected="${question.type == 'RADIO'}">Monivalinta (radio)</option>
+                                    <option value="TEXT" th:selected="${question.type == 'TEXT'}">Free text</option>
+                                    <option value="RADIO" th:selected="${question.type == 'RADIO'}">Single choice (radio)</option>
                                 </select>
                                 <textarea name="options" class="form-control mt-2" placeholder="Yksi vaihtoehto per rivi"
                                           th:text="${question.optionsText}"
@@ -52,11 +85,11 @@
                             <input name="questions" type="text" class="form-control"
                                    placeholder="Write a question" pattern=".*\S.*" required>
                             <select name="types" class="form-select mt-2" onchange="toggleOptions(this)">
-                                <option value="TEXT">Avoin kysymys</option>
-                                <option value="RADIO">Monivalinta (radio)</option>
+                                <option value="TEXT">Free text</option>
+                                <option value="RADIO">Single choice (radio)</option>
                             </select>
                             <textarea name="options" class="form-control mt-2"
-                                      placeholder="Yksi vaihtoehto per rivi" style="display:none"></textarea>
+                                      placeholder="One option per line" style="display:none"></textarea>
                             <button type="button" class="btn btn-outline-danger mt-2" onclick="removeQuestion(this)">Delete</button>
                         </div>
                     </div>

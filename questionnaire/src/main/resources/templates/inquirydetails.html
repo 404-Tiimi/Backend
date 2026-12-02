@@ -19,7 +19,8 @@
             <p>Author:</p>
             <p>Create date: <span th:text="${#temporals.format(inquiry.createDate, 'dd.MM.yyyy')}"></span></p>
             <p>Deadline date: <span th:text="${#temporals.format(inquiry.deadlineDate, 'dd.MM.yyyy')} ?: '-'"></span></p>
-            <a href="@{404-tiimi.github.io/Frontend/#/inquiry/(id=${inquiry.id})}">View the report</a>
+            <a th:href="'https://404-tiimi.github.io/Frontend/#/report/' + ${inquiry.id}"
+                        target="_blank" rel="noopener" class="btn btn-outline-success">View the report</a>
         </div>
     </div>
 

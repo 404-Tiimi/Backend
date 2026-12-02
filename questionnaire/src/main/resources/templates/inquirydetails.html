@@ -13,13 +13,14 @@
 
     <div class="card shadow-sm mb-4">
         <div class="card-body">
-    <p>Description:</p>
-    <p th:text="${inquiry.description} ?: '-'"></p>
+            <p>Description:</p>
+            <p th:text="${inquiry.description} ?: '-'"></p>
 
-    <p>Author:</p>
-    <p>Create date: <span th:text="${#temporals.format(inquiry.createDate, 'dd.MM.yyyy')}"></span></p>
-    <p>Deadline date: <span th:text="${#temporals.format(inquiry.deadlineDate, 'dd.MM.yyyy')} ?: '-'"></span></p>
-    </div>
+            <p>Author:</p>
+            <p>Create date: <span th:text="${#temporals.format(inquiry.createDate, 'dd.MM.yyyy')}"></span></p>
+            <p>Deadline date: <span th:text="${#temporals.format(inquiry.deadlineDate, 'dd.MM.yyyy')} ?: '-'"></span></p>
+            <a href="@{404-tiimi.github.io/Frontend/#/inquiry/(id=${inquiry.id})}">View the report</a>
+        </div>
     </div>
 
     <form>

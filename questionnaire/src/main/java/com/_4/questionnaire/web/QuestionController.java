@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
+
 import com._4.questionnaire.domain.Inquiry;
 import com._4.questionnaire.domain.InquiryRepository;
 import com._4.questionnaire.domain.Question;
@@ -61,8 +62,13 @@ public class QuestionController {
     // Reads raw form values using getParameterValues to prevent
     // @RequestParam from splitting individual values at commas.
     @RequestMapping(value = "/add",method=RequestMethod.POST)
-    public String add(@RequestParam("title") String title, HttpServletRequest request){
+    public String add(@RequestParam("title") String title, 
+    @RequestParam(value = "description", required = false) String description,
+            @RequestParam(value = "createDate", required = false) String createDate,
+            @RequestParam(value = "deadlineDate", required = false) String deadlineDate,
+            HttpServletRequest request){
         return add(title,
+                    description, createDate, deadlineDate,
                 request.getParameterValues("questions"),
                 request.getParameterValues("types"),
                 request.getParameterValues("options"));
@@ -71,13 +77,18 @@ public class QuestionController {
     
 
     // Creates an inquiry and its non-blank questions from submitted form values
-    String add(String title, String[] questions, String[] types, String[] options) {
+    String add(String title, String description, String createDate, String deadlineDate,
+                String[] questions, String[] types, String[] options) {
         
         // Initialize a new inquiry with the submitted title
         // and the current date as its creation date.
         Inquiry inquiry = new Inquiry();
         inquiry.setTitle(title);
-        inquiry.setCreateDate(LocalDate.now());
+       inquiry.setDescription(description == null || description.isBlank() ? null : description.trim());
+        inquiry.setCreateDate(createDate == null || createDate.isBlank()
+                ? LocalDate.now() : LocalDate.parse(createDate));
+        inquiry.setDeadlineDate(deadlineDate == null || deadlineDate.isBlank()
+                ? null : LocalDate.parse(deadlineDate));
 
         // Check whether the form contains any question fields
         if (questions != null) {
@@ -120,8 +131,13 @@ public class QuestionController {
     @RequestMapping(value = "/save", method = RequestMethod.POST)
     public String save(@RequestParam("id") Integer inquiryId,
             @RequestParam("title") String title,
+            @RequestParam(value = "description", required = false) String description,
+            @RequestParam(value = "createDate", required = false) String createDate,
+            @RequestParam(value = "deadlineDate", required = false) String deadlineDate,
             HttpServletRequest request) {
+
         return save(inquiryId, title,
+            description, createDate, deadlineDate,
                 request.getParameterValues("questions"),
                 request.getParameterValues("types"),
                 request.getParameterValues("options"));
@@ -130,7 +146,8 @@ public class QuestionController {
     // Updates an inquiry and synchronizes its questions 
     // with the questions submitted through the editing form
     String save(Integer inquiryId, String title,
-            String[] questions, String[] types, String[] options) {
+                String description, String createDate, String deadlineDate,
+                String[] questions, String[] types, String[] options) {
 
         // Retrieve the existing inquiry from the database.
         // Throw an exception if the inquiry does not exist.
@@ -138,6 +155,13 @@ public class QuestionController {
 
         // Update the inquiry title without creating a new inquiry.
         inquiry.setTitle(title);
+
+        inquiry.setDescription(description == null || description.isBlank() ? null : description.trim());
+        if (createDate != null && !createDate.isBlank()) {
+            inquiry.setCreateDate(LocalDate.parse(createDate));
+        }
+        inquiry.setDeadlineDate(deadlineDate == null || deadlineDate.isBlank()
+                ? null : LocalDate.parse(deadlineDate));
         
         // Retrueve the current list of associated questions.
         List<Question> existingQuestions = inquiry.getQuestions();

@@ -9,26 +9,26 @@ import org.springframework.stereotype.Service;
 import com._4.questionnaire.domain.User;
 import com._4.questionnaire.domain.UserRepository;
 
-// Palvelu, jonka avulla Spring Security hakee käyttäjän kirjautumista varten.
+// A service that Spring Security uses to retrieve the user's login credentials.
 @Service 
 public class UserDetailServiceImpl implements UserDetailsService {
 
-    // Käyttäjien tietokantahakuun käytettävä repository.
+    // A repository used for searching the user database.
     private final UserRepository repository;
 
-    // Spring välittää repositoryn palvelulle.
+    // Spring passes the repository to the service.
     public UserDetailServiceImpl(UserRepository repository){
         this.repository = repository;
     }
 
-    // Hakee käyttäjän käyttäjänimen perusteella.
+    // Searches for a user based on their username.
     @Override 
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException{
-        // Jos käyttäjää ei löydy, kirjautuminen keskeytetään virheeseen.
+        // If the user cannot be found, the login process will be interrupted due to an error.
         User curuser = repository.findByUsername(username)
         .orElseThrow(()-> new UsernameNotFoundException("User not found: " + username));
        
-        // Muodostaa Spring Securityn käyttämän käyttäjätiedon.
+        // Creates the user data used by Spring Security.
         return new org.springframework.security.core.userdetails.User(
             curuser.getUsername(),
             curuser.getHashPassword(),

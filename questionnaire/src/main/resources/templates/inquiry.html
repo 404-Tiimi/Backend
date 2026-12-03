@@ -105,8 +105,10 @@
     </div>
 
     <script>
+        // Stores the current number of questions.
         let questionNumber;
 
+        // Creates a new question and updates the question numbers.
         function addQuestion() {
             const question = document.createElement('div');
             question.className = 'question mb-3';
@@ -124,11 +126,13 @@
             updateQuestionNumbers();
         }
 
+        // Shows the options box only for radio questions.
         function toggleOptions(select) {
             const textarea = select.parentElement.querySelector('textarea[name="options"]');
             textarea.style.display = select.value === 'RADIO' ? '' : 'none';
         }
 
+        // Removes a question, but keeps at least one question in the form.
         function removeQuestion(button) {
             if (document.querySelectorAll('#question-list > .question').length <= 1) {
                 return;
@@ -138,6 +142,7 @@
             updateQuestionNumbers();
         }
 
+        // Renumbers the questions and disables delete when only one remains.
         function updateQuestionNumbers() {
             const questions = document.querySelectorAll('#question-list > .question');
             questionNumber = questions.length;
@@ -148,6 +153,7 @@
             });
         }
 
+        // Set the correct numbers and delete-button state when the page loads.
         updateQuestionNumbers();
     </script>
 </body>

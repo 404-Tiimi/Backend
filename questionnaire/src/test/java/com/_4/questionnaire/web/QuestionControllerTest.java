@@ -34,6 +34,7 @@ class QuestionControllerTest {
 inquiryRepository);
 
         controller.save(1, "Updated title",
+                        null, null, null,
                 new String[] {"Updated first", " Unchanged second ", "New third"},
                 new String[] {"TEXT", "TEXT", "TEXT"},
                 new String[] {"", "", ""});
@@ -60,6 +61,7 @@ inquiryRepository);
         QuestionController controller = new QuestionController(inquiryRepository);
 
         controller.save(1, "Title",
+                        null, null, null,
                 new String[] {"Keep this"}, new String[] {"TEXT"}, new String[] {""});
 
         assertEquals(1, inquiry.getQuestions().size());
@@ -80,7 +82,8 @@ inquiryRepository);
         when(inquiryRepository.findById(1)).thenReturn(Optional.of(inquiry));
         QuestionController controller = new QuestionController(inquiryRepository);
 
-        controller.save(1, "Title",
+        controller.save(1, "Title", 
+                        null, null, null,
                 new String[] {"Was it good?", "", "Pick one"},
                 new String[] {"TEXT", "RADIO", "RADIO"},
                 new String[] {"Old option", "ignored", "Kyllä, ehdottomasti\r\n\r\n Ei \n"});
@@ -99,6 +102,7 @@ inquiryRepository);
         QuestionController controller = new QuestionController(inquiryRepository);
 
         controller.add("Title",
+                        null, null, null,
                 new String[] {"Open", "Choice"},
                 new String[] {"TEXT", "RADIO"},
                 new String[] {"", "A\nB"});
